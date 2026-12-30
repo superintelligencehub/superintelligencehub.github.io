@@ -1,0 +1,8 @@
+{
+  "name": "my-auto-push",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "my-auto-push", "database_id": "00000000-0000-0000-0000-000000000000" }]
+}
