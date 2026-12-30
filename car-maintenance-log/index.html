@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Car maintenance log app: My Auto</title>
-<meta name="description" content="Keep your car’s service history, due dates and costs in one free log. Works offline with no account, in miles or kilometres, and turns into a PDF for the buyer when you sell.">
+<title>Voice car maintenance log app: My Auto</title>
+<meta name="description" content="Say “changed the oil at 45,200, paid 60” and My Auto files the job, mileage and cost. Free car maintenance log with receipt scanning, due dates and a history for the buyer.">
 <link rel="canonical" href="https://superintelligencehub.github.io/car-maintenance-log/">
-<meta property="og:type" content="website"><meta property="og:title" content="My Auto: a car maintenance log you can hand to the buyer"><meta property="og:description" content="Service history, due dates and costs in one free log. Works offline, no account."><meta property="og:url" content="https://superintelligencehub.github.io/car-maintenance-log/"><meta property="og:image" content="https://superintelligencehub.github.io/car-maintenance-log/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="My Auto: the car log you fill in by talking"><meta property="og:description" content="Say what you did or photograph the receipt. My Auto files the job, mileage and cost."><meta property="og:url" content="https://superintelligencehub.github.io/car-maintenance-log/"><meta property="og:image" content="https://superintelligencehub.github.io/car-maintenance-log/share.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141B24"><link rel="icon" href="../my-auto/icon-192.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"My Auto 2045","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, iOS, Windows, macOS","url":"https://superintelligencehub.github.io/car-maintenance-log/","description":"Car maintenance log: service history, due dates, documents and costs.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, yearly","price":"14.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, monthly","price":"2.99","priceCurrency":"USD"}]}</script>
 <style>
@@ -32,13 +32,16 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;ma
 .pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:40px}.pl>div{border-radius:26px;padding:clamp(24px,3vw,36px);background:var(--steel);display:flex;flex-direction:column;gap:18px;align-items:flex-start}.pl .pro{background:linear-gradient(155deg,#F6FAFD,#C3D5E5);color:#0F151B}.pl .pro .s{color:#445260}.pr{font-size:44px;line-height:1.05;letter-spacing:-.02em}.pr small{display:block;margin-top:8px;font-size:16px;letter-spacing:0}.pl ul{padding:0;list-style:none;display:grid;gap:10px;flex:1}.pl li{padding-left:28px;position:relative}.pl li:before{content:"";position:absolute;left:3px;top:8px;width:12px;height:6px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(-45deg)}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:20px 0;font-size:19px;font-weight:400;line-height:1.4}details p{padding-bottom:22px;color:var(--mut)}
 .faq h2{margin-bottom:32px}footer{padding:36px max(5vw,20px) calc(36px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}footer a{padding:8px 0}
-@media(max-width:820px){.two,.doc .two{grid-template-columns:1fr}.hero .two>div{padding-bottom:0}.doc .pic{order:2}}
+@media(max-width:820px){.two,.doc .two{grid-template-columns:1fr}.hero .two>div{padding-bottom:0}.pic{order:2}}
 </style></head><body>
 <div class="band hero"><header><span class="wm"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M12 39.500A18 18 0 1 1 36 39.500" stroke="#3A4958" stroke-width="4"/><path d="M12 39.500A18 18 0 1 1 38.700 15.600" stroke="#D5E6F6" stroke-width="4"/><path d="M24 26 33.500 17" stroke="#FFB547" stroke-width="3.500"/></g><circle cx="24" cy="26" r="3" fill="#F3F6F9"/></svg><span>My <b>Auto</b></span></span><a href="#plans">Prices</a></header>
-<div class="in two"><div><h1>A car maintenance log that knows what’s due next</h1>
-<p class="lead">Write down a job once. My Auto works out the next service from how much you drive, counts down to your inspection and insurance dates, and adds up what the car costs.</p>
-<div class="cta"><a class="b" href="../my-auto/">Open My Auto free</a><span class="s">No account. Works offline.</span></div></div>
-<img class="ph" src="road.jpg" width="780" height="1600" alt="My Auto on a phone: a blue Mazda CX-5 at 69,850 miles, next service in 1,402 miles"></div></div>
+<div class="in two"><div><h1>The car log you fill in by talking</h1>
+<p class="lead">Say “changed the oil at 45,200, paid 60”, or photograph the receipt. My Auto files the job, mileage and cost, and tells you what’s due next.</p>
+<div class="cta"><a class="b" href="../my-auto/">Open My Auto free</a><span class="s">No account to create.</span></div></div>
+<img class="ph" src="voice.jpg" width="780" height="1600" alt="Voice entry: the words “changed the oil at 69,900, paid 64” turned into a job, a mileage and an amount"></div></div>
+
+<div class="band"><div class="in two"><img class="ph pic" src="road.jpg" width="780" height="1600" loading="lazy" alt="Overview: a blue Mazda CX-5 at 69,850 miles, next service in 1,402 miles"><div><h2>It works out what’s due next</h2><p class="lead">From your last job and how much you drive, My Auto predicts the next service and counts down to your inspection and insurance dates.</p>
+<ul class="pts"><li><h3>Talk the way you normally do</h3><p>“Filled up for fifty-two”, “insurance until May 5”, “replaced the battery yesterday”. You see what it understood before anything is saved.</p></li><li><h3>Or take a photo of the receipt</h3><p>It finds the total, the date and the work done. The photo is read on your phone and isn’t sent anywhere.</p></li><li><h3>Typing still works</h3><p>Every entry can be corrected, and without a connection you can write it in by hand.</p></li></ul></div></div></div>
 
 <div class="band doc"><div class="in two"><img class="pic" src="history.jpg" width="1240" height="1754" loading="lazy" alt="Service history of a sample car: six dated jobs with mileage and cost on one page">
 <div><h2>When you sell, hand over the whole history</h2><p class="lead">Every job you record becomes a line in a clean document with dates, mileage and the work done.</p>
@@ -54,14 +57,16 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 <p class="s" style="margin-top:24px">26 countries have their own settings. Anywhere else, choose the units and currency yourself.</p></div></div>
 
 <div class="band" id="plans"><div class="in"><h2>Free to keep. Pro when you need more.</h2>
-<div class="pl"><div><h3>Free</h3><p class="pr">$0</p><ul><li>Two cars</li><li>Full service log with receipt photos</li><li>Due dates and calendar reminders</li><li>This year’s costs</li><li>Documents, recall links and backup</li></ul><a class="b" href="../my-auto/">Open My Auto free</a></div>
-<div class="pro"><h3>Pro</h3><p class="pr">$14.99 <small>a year, or $2.99 a month</small></p><ul><li>Everything in Free</li><li>Service history as a PDF with receipts</li><li>As many cars as you like</li><li>Costs for every year</li><li>Spreadsheet export</li></ul><a class="b d" href="../my-auto/">Start free, upgrade inside</a><p class="s">Tax may be added. Cancel any time and keep all your records.</p></div></div></div></div>
+<div class="pl"><div><h3>Free</h3><p class="pr">$0</p><ul><li>Two cars</li><li>Full service log with receipt photos</li><li>Due dates and calendar reminders</li><li>This year’s costs</li><li>Documents, recall links and backup</li><li>Five voice or receipt entries to try</li></ul><a class="b" href="../my-auto/">Open My Auto free</a></div>
+<div class="pro"><h3>Pro</h3><p class="pr">$14.99 <small>a year, or $2.99 a month</small></p><ul><li>Everything in Free</li><li>Voice and receipt entry without limits</li><li>Service history as a PDF with receipts</li><li>As many cars as you like</li><li>Costs for every year</li><li>Spreadsheet export</li></ul><a class="b d" href="../my-auto/">Start free, upgrade inside</a><p class="s">Tax may be added. Cancel any time and keep all your records.</p></div></div></div></div>
 
 <div class="band faq" style="padding-top:0"><div class="in"><h2>Questions</h2>
+<details><summary>Which phones does voice entry work on?</summary><p>Chrome on Android and Safari on iPhone. If you add My Auto to an iPhone home screen, use the microphone on the keyboard instead: the app understands that text the same way. Voice entry is in English and Russian.</p></details>
+<details><summary>Is my voice recorded?</summary><p>My Auto keeps no sound. Your browser turns speech into text and may use Google’s or Apple’s service to do it.</p></details>
 <details><summary>Do I have to install it?</summary><p>No. It opens in the browser. To keep it on your phone, open it in Chrome or Safari and add it to your home screen; after that it also works offline.</p></details>
 <details><summary>Where is my data?</summary><p>On your phone. There is no account to create, no ads and no tracking. Save a backup file before you change phones, because nobody else has a copy.</p></details>
 <details><summary>How does it know when service is due?</summary><p>It starts with general intervals, such as brake fluid every 24 months, and combines them with your last job and your usual mileage. You can change every interval to match your service book, which always comes first.</p></details>
-<details><summary>What happens if I cancel Pro?</summary><p>Your cars and records stay. The PDF, past years, the spreadsheet and adding a third car close until you subscribe again.</p></details>
+<details><summary>What happens if I cancel Pro?</summary><p>Your cars and records stay. Voice and receipt entry, the PDF, past years, the spreadsheet and adding a third car close until you subscribe again.</p></details>
 <details><summary>I prefer paper. Is there a printable version?</summary><p>Yes, a free one: <a href="template/">print the car maintenance log sheet</a>.</p></details></div></div>
 <footer><div class="in"><a href="template/">Printable log sheet</a><a href="../my-auto/privacy.html#en">How data is stored</a><a href="../my-auto/terms.html">Terms</a></div></footer>
 </body></html>
