@@ -1,4 +1,10 @@
-const C="myauto-v6",A=["./","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png"];
+const C="myauto-v7",A=["./","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A)))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("myauto-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith((e.request.mode==="navigate"?fetch(e.request.url,{cache:"no-cache",credentials:"same-origin"}):fetch(e.request)).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match("./"))))});
+/* Напоминания: сервер присылает пустой сигнал, текст берём из памяти телефона */
+const qdb=()=>new Promise((ok,no)=>{const r=indexedDB.open("myauto_rem",1);r.onupgradeneeded=()=>r.result.createObjectStore("q",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function due(){const d=await qdb(),now=Date.now();return new Promise((ok,no)=>{const o=[],x=d.transaction("q","readwrite"),s=x.objectStore("q"),q=s.getAll();q.onsuccess=()=>{for(const e of q.result)if(e.at<=now+6e5){if(e.at>now-3*864e5)o.push(e);s.delete(e.id)}};x.oncomplete=()=>{d.close();ok(o)};x.onerror=()=>{d.close();no(x.error)}})}
+async function ring(force){let L=[];try{L=await due()}catch(e){}const ru=/^ru/i.test(self.navigator.language||"");for(const e of L.slice(0,5))await self.registration.showNotification(e.t,{body:e.b,icon:"icon-192.png",badge:"badge.png",tag:e.id,data:1});if(!L.length&&force)await self.registration.showNotification("My Auto",{body:ru?"Проверьте сроки по машине":"Check what’s due for your car",icon:"icon-192.png",badge:"badge.png",tag:"any"})}
+self.addEventListener("push",e=>e.waitUntil(ring(true)));
+self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(c=>{const w=c.find(x=>x.url.includes("/my-auto/"));return w?w.focus():self.clients.openWindow("./")}))});
